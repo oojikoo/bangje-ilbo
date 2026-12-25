@@ -47,15 +47,28 @@ li::before{content:counter(n);width:38px;height:38px;border-radius:50%;backgroun
 .know{max-width:760px;display:grid;gap:18px}
 .know p{color:var(--sub)}
 @media(max-width:720px){.hero .in{grid-template-columns:minmax(0,1fr)}.show,.show:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.show:nth-of-type(even) figure{order:0}.does{grid-template-columns:minmax(0,1fr)}}
+.invite[hidden],.intro[hidden]{display:none}
+.invite .get{margin:24px 10px 12px 0}
+.get.plain{background:none;color:#fff;box-shadow:inset 0 0 0 2px #cfe2d7}
+.get.plain:hover{background:#ffffff1a}
+.say .none{margin-top:8px;color:#ffd98a;font-weight:600}
 </style>
 </head>
 <body>
 <header class="band hero"><div class="in">
   <div class="say">
+    <div class="invite" hidden>
+      <h1>방제일보에 초대받았어요</h1>
+      <p>‘앱 열기’를 누르면 계정이 들어간 채로 열려요. 앱이 없으면 먼저 내려받아 설치하고, 이 페이지로 돌아와 ‘앱 열기’를 누르세요.</p>
+      <a class="get" id="open">앱 열기</a><a class="get plain" href="bangje-ilbo-1.13.apk" download>앱 내려받기 (1.13)</a>
+      <p class="none" role="status"></p>
+    </div>
+    <div class="intro">
     <h1>방제일보</h1>
     <p>아침과 마감, 정해 둔 시각에 QR방제 작업량을 가져와 공사별 보고문과 일지로 만들어 주는 안드로이드 앱이에요.</p>
-    <a class="get" href="bangje-ilbo-1.12.apk" download>앱 내려받기 (1.12)</a>
-    <small>버전 1.12 · 안드로이드 8 이상 · 약 80KB</small>
+    <a class="get" href="bangje-ilbo-1.13.apk" download>앱 내려받기 (1.13)</a>
+    <small>버전 1.13 · 안드로이드 8 이상 · 약 80KB</small>
+    </div>
     <small>아이폰에서는 쓸 수 없어요.</small>
   </div>
   <figure><img src="screen-app.png" width="800" height="1720" alt="방제일보 첫 화면. 금일 방제본수와 공사별 누적, 방제방법별 본수, 특이사항"><figcaption>실제 앱 화면 (공사 이름과 숫자는 예시)</figcaption></figure>
@@ -86,7 +99,7 @@ li::before{content:counter(n);width:38px;height:38px;border-radius:50%;backgroun
   <ol>
     <li><div><h3>안드로이드 폰에서 내려받아요</h3><p>카카오톡 안에서 열었다면 메뉴에서 ‘다른 브라우저로 열기’를 눌러 크롬이나 삼성 인터넷에서 받으세요.</p></div></li>
     <li><div><h3>받은 파일을 열어 설치해요</h3><p>‘출처를 알 수 없는 앱’ 안내가 나오면 이 브라우저를 허용하세요. 삼성폰에서 막히면 설정의 ‘보안 위험 자동 차단’을 잠깐 끄고, 설치한 뒤 다시 켜세요.</p></div></li>
-    <li><div><h3>설정에서 계정을 넣고 ‘공사 찾기’를 눌러요</h3><p>올해 공사가 먼저 체크돼요. 끝난 공사는 체크를 풀면 가져오지 않아요.</p></div></li>
+    <li><div><h3>설정에서 계정을 넣고 ‘공사 찾기’를 눌러요</h3><p>전화 권한을 허용하면 로그인 전화번호가 본인 번호로 들어가요. 올해 공사가 먼저 체크돼요. 끝난 공사는 체크를 풀면 가져오지 않아요.</p></div></li>
     <li><div><h3>시각을 정하고 ‘배터리 제한 풀기’를 눌러요</h3><p>폰이 절전 중이어도 제시각에 가져오려면 필요해요.</p></div></li>
   </ol>
 </div></section>
@@ -94,10 +107,27 @@ li::before{content:counter(n);width:38px;height:38px;border-radius:50%;backgroun
   <h2>쓰기 전에 알아 두세요</h2>
   <div class="know">
     <div><h3>QR방제 공식 앱이 아니에요</h3><p>QR방제 계정이 있는 사람이 자기 공사를 편하게 보려고 만든 앱이에요. 제출하기 전에 숫자를 사이트와 한 번 비교해 주세요.</p></div>
-    <div><h3>계정은 폰에만 저장돼요</h3><p>비밀번호는 폰 안에 암호화해서 저장하고, 로그인할 때 QR방제 사이트로만 보내요.</p></div>
+    <div><h3>계정은 폰에만 저장돼요</h3><p>비밀번호는 폰 안에 암호화해서 저장하고, 로그인할 때 QR방제 사이트로만 보내요. 전화번호는 이 폰의 번호를 읽어 로그인할 때만 써요.</p></div>
     <div><h3>업데이트는 덮어서 설치해요</h3><p>새 버전을 지금 앱 위에 설치하면 계정과 양식이 그대로 남아요. 앱을 지우면 함께 지워져요.</p></div>
   </div>
 </div></section>
 </main>
+<script>
+// 초대 링크: 계정은 # 뒤에만 있어서 서버로 가지 않는다.
+(function () {
+  var m = /^#i=([A-Za-z0-9_-]+)$/.exec(location.hash);
+  if (!m) return;
+  var none = document.querySelector('.none'), open = document.getElementById('open');
+  var missing = function () { none.textContent = '앱이 안 열리면 아직 설치하지 않은 거예요. ‘앱 내려받기’부터 눌러 주세요.'; };
+  document.querySelector('.invite').hidden = false;
+  document.querySelector('.intro').hidden = true;
+  document.title = '방제일보 초대';
+  var back = location.origin + location.pathname + '?get=1' + location.hash;
+  open.href = 'intent://invite/' + m[1] + '#Intent;scheme=bangjeilbo;package=kr.bangje.report;S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+  open.addEventListener('click', function () { setTimeout(function () { if (!document.hidden) missing(); }, 2000); });
+  if (/[?&]get=1/.test(location.search)) missing();
+  addEventListener('hashchange', function () { location.reload(); });
+})();
+</script>
 </body>
 </html>
