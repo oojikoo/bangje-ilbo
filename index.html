@@ -176,7 +176,7 @@ a:focus-visible{outline:3px solid var(--dawn);outline-offset:4px;border-radius:1
   document.querySelector('.intro').hidden = true;
   document.title = '방제일보 초대';
   var back = location.origin + location.pathname + '?get=1' + location.hash;
-  open.href = 'intent://invite/' + m[1] + '#Intent;scheme=bangjeilbo;package=kr.bangje.report;S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+  open.href = 'intent://invite/' + m[1] + '#Intent;scheme=bangjeilbo;package=kr.bangjeilbo.app;S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
   open.addEventListener('click', function () { setTimeout(function () { if (!document.hidden) missing(); }, 2000); });
   if (/[?&]get=1/.test(location.search)) missing();
   addEventListener('hashchange', function () { location.reload(); });
