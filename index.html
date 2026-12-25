@@ -7,6 +7,7 @@
 <meta name="description" content="소나무재선충병 방제 현장의 아침저녁 보고문을 대신 써 두는 안드로이드 앱. 확인하고 공유만 누르세요.">
 <meta property="og:title" content="방제일보">
 <meta property="og:description" content="아침저녁 보고, 이제 공유만 누르세요. 안드로이드 앱 내려받기">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#14283b">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <style>
@@ -29,6 +30,7 @@ a:focus-visible{outline:3px solid var(--dawn);outline-offset:4px;border-radius:1
 .phone img{display:block;width:100%;height:auto}
 
 .hero{position:relative;color:#fff;background:linear-gradient(#101f33 0,#1f3a50 38%,#5b6a72 66%,#d99a55 88%,#f0b469 100%);padding:28px 0 0;isolation:isolate}
+.name img{display:block;width:52px;height:52px;box-shadow:0 0 0 5px #f6f3ea;margin:5px}
 .name{font:700 21px Hahmlet,serif;letter-spacing:-.02em}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:20px clamp(28px,7vw,96px)}
 .hero .name{grid-column:1/-1}
@@ -98,7 +100,7 @@ a:focus-visible{outline:3px solid var(--dawn);outline-offset:4px;border-radius:1
 <body>
 <header class="hero">
   <div class="in">
-    <div class="name">방제일보</div>
+    <div class="name"><img src="icon.svg" width="52" height="52" alt="방제일보"></div>
     <div class="say">
       <div class="invite" hidden>
         <h1>방제일보에 초대받았어요</h1>
